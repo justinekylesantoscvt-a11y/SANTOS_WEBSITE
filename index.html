@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | JustineSite</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{
+  height:100%;
+  width:100%;
+  overflow-x:hidden;
+  font-family:'Poppins', sans-serif;
+  background:black;
+}
+
+/* ===== VIDEO BACKGROUND ===== */
+.video-background{
+  position:fixed;top:0;left:0;width:100%;height:100vh;overflow:hidden;z-index:-2;pointer-events:none;
+}
+
+#bg-video{
+  position:absolute;top:50%;left:50%;width:100vw;height:100vh;object-fit:cover;transform:translate(-50%,-50%);
+}
+
+/* ===== DARK OVERLAY ===== */
+.video-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:radial-gradient(circle, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.8) 100%);
+  z-index:-1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{background:rgba(0,0,0,0.6)!important;backdrop-filter:blur(12px);} 
+.navbar-brand{font-weight:800;letter-spacing:2px;}
+
+.nav-link{
+  font-weight:500;position:relative;transition:.3s;
+}
+
+.nav-link::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:#1db954;transition:.3s;
+}
+
+.nav-link:hover::after,.nav-item.active .nav-link::after{width:100%;}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px;
+}
+
+.hero h1{
+  font-size:clamp(2.5rem,8vw,6rem);
+  font-weight:800;
+  background:linear-gradient(90deg,#ffffff,#1db954,#ffffff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 6s linear infinite, float 4s ease-in-out infinite;
+}
+
+.hero .lead-text{
+  font-size:clamp(1rem,3vw,1.6rem);
+  opacity:.95;
+  margin-top:15px;
+  animation:fadeUp 1.5s ease forwards;
+}
+
+.hero hr{
+  background:#1db954;width:140px;margin:25px auto;height:3px;border:none;
+  animation:grow 1.2s ease forwards;
+}
+
+.hero strong{letter-spacing:2px;font-size:1.1rem;}
+
+.text-info{color:#1db954!important;font-weight:600;}
+
+/* ===== ANIMATIONS ===== */
+@keyframes shine{
+  0%{background-position:0%}
+  100%{background-position:200%}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes grow{
+  from{width:0}
+  to{width:140px}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<div class="video-background">
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="silver.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="video-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">JustineSite</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="hobbies.html">Hobbies</a></li>
+        <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+        <li class="nav-item"><a class="nav-link" href="favorites.html">Favorites</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Welcome to My Website</h1>
+    <p class="lead-text">Exploring interests, chasing goals, and sharing hobbies.</p>
+    <hr>
+    <p><strong>JUSTINE KYLE A. SANTOS</strong></p>
+    <p class="text-info">UCOS 3-2</p>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const video=document.getElementById("bg-video");
+  video.play().catch(()=>{});
+});
+</script>
+
+</body>
+</html>

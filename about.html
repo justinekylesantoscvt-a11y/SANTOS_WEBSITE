@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Me | JustineSite</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body,html{
+  height:100%;
+  font-family:'Poppins', sans-serif;
+  overflow-x:hidden;
+  color:white;
+}
+
+/* VIDEO BACKGROUND */
+.video-background{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+.video-background video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.video-overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at center, rgba(0,0,0,0.4), rgba(0,0,0,0.85));
+  z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+  background:rgba(0,0,0,0.55) !important;
+  backdrop-filter:blur(10px);
+}
+
+.nav-link{
+  position:relative;
+  transition:0.3s;
+}
+
+.nav-link::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:0%;
+  height:2px;
+  background:#1db954;
+  transition:0.3s;
+}
+
+.nav-link:hover::after,
+.nav-item.active .nav-link::after{
+  width:100%;
+}
+
+/* ABOUT CARD */
+.about-section{
+  margin-top:140px;
+  background:rgba(0,0,0,0.55);
+  padding:50px;
+  border-radius:22px;
+  box-shadow:0 0 60px rgba(0,0,0,0.9);
+  backdrop-filter:blur(12px);
+  animation:fadeUp 1.2s ease;
+}
+
+/* TITLE ANIMATION */
+h2{
+  font-weight:800;
+  text-align:center;
+  margin-bottom:25px;
+  font-size:42px;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#1db954,#00e5ff,#1db954);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 3s linear infinite;
+}
+
+/* PARAGRAPH */
+.about-section p{
+  font-size:18px;
+  line-height:1.9;
+  text-align:justify;
+  color:#e6f7ff;
+  opacity:0;
+  animation:fadeText 2s ease forwards;
+  animation-delay:0.5s;
+}
+
+/* ANIMATIONS */
+@keyframes glow{
+  0%{filter:drop-shadow(0 0 5px #1db954);} 
+  50%{filter:drop-shadow(0 0 20px #00e5ff);} 
+  100%{filter:drop-shadow(0 0 5px #1db954);} 
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(40px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+@keyframes fadeText{
+  to{opacity:1;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .about-section{margin-top:120px;padding:25px;}
+  h2{font-size:30px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<div class="video-background">
+  <video autoplay muted loop playsinline>
+    <source src="galaxy.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="video-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <a class="navbar-brand" href="index.html">JustineSite</a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item active"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="hobbies.html">Hobbies</a></li>
+      <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+      <li class="nav-item"><a class="nav-link" href="favorites.html">Favorites</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ABOUT CONTENT -->
+<div class="container">
+  <div class="about-section">
+    <h2>About Me</h2>
+
+    <p>
+      I am a curious and motivated individual who enjoys learning new things and exploring different ideas. 
+      I believe that learning is a continuous journey that helps me grow both personally and academically. 
+      As a student, I always strive to improve my skills and gain knowledge that will help me in the future. 
+      I am passionate about technology and how it can be used to make life easier and more efficient. 
+      Creating this website allows me to express my interests, goals, and hobbies in a creative way. 
+      I enjoy discovering new trends in technology, design, and digital innovation. 
+      In my free time, I like exploring online resources that help me expand my knowledge and skills. 
+      I value creativity, discipline, and determination in everything I do. 
+      My goal is to become a successful professional who can contribute positively to society. 
+      I also believe in continuous self-improvement and always try to challenge myself to do better. 
+      Through this website, I hope to share a part of who I am and what I aspire to achieve in the future. 
+      This platform represents my journey as a student and my commitment to learning and growth.
+    </p>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

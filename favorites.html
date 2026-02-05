@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Spotify | Favorites</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      background: radial-gradient(circle at top,#1db95422,#000000 70%);
+      font-family: 'Poppins', sans-serif;
+      color:white;
+      min-height:100vh;
+    }
+
+    /* NAVBAR STYLE LIKE IMAGE */
+    .navbar{
+      background: linear-gradient(90deg,#000,#2a0000);
+      box-shadow: 0 2px 15px #000;
+      padding:15px 30px;
+    }
+
+    .nav-link{
+      color:#ddd !important;
+      font-size:18px;
+      margin:0 10px;
+      position:relative;
+      transition:0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:white !important;
+      text-shadow:0 0 10px white;
+    }
+
+    /* SPOTIFY CARD */
+    .spotify-card{
+      background: rgba(0,0,0,0.75);
+      border-radius:25px;
+      padding:30px;
+      box-shadow:0 0 40px #1db95433;
+      backdrop-filter: blur(12px);
+    }
+
+    .song{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 15px;
+      border-radius:12px;
+      transition:0.3s;
+      margin-bottom:8px;
+    }
+
+    .song:hover{ background:rgba(255,255,255,0.08); transform:scale(1.02); }
+
+    .song-info{ display:flex; align-items:center; gap:12px; }
+
+    .cover{
+      width:50px;
+      height:50px;
+      border-radius:12px;
+      object-fit:cover;
+      box-shadow:0 0 12px #000;
+    }
+
+    .song-title{ font-weight:500; font-size:15px; }
+
+    .play-btn{
+      background:#1db954;
+      border:none;
+      border-radius:50%;
+      width:48px;
+      height:48px;
+      color:white;
+      font-size:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.25s ease;
+      cursor:pointer;
+      box-shadow:0 0 15px #1db95488;
+    }
+
+    .play-btn:hover{ transform:scale(1.15); background:#1ed760; }
+    .play-btn.paused{ background:#ff4d4d; box-shadow:0 0 15px #ff4d4d88; }
+
+    .player-controls{ text-align:center; margin-top:25px; }
+
+    .progress{ height:6px; cursor:pointer; background:#333; border-radius:10px; overflow:hidden; }
+
+    .time{ font-size:12px; opacity:0.8; display:flex; justify-content:space-between; }
+
+    .control-btn{
+      background:none; border:none; color:white; font-size:24px; margin:0 12px;
+      transition:0.2s;
+    }
+
+    .control-btn:hover{ transform:scale(1.2); }
+
+    .volume{ width:100%; margin-top:10px; }
+
+    h2{ font-weight:700; margin-bottom:20px; text-align:center; }
+  </style>
+</head>
+<body>
+
+<!-- FULL NAVBAR WITH BUTTONS -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="collapse navbar-collapse show justify-content-center">
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="hobbies.html">Hobbies</a></li>
+      <li class="nav-item"><a class="nav-link" href="goals.html">Goals</a></li>
+      <li class="nav-item"><a class="nav-link active" href="favorites.html">Favorites</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container" style="margin-top:120px; max-width:600px;">
+  <div class="spotify-card">
+    <h2>🎵 My Mini Spotify</h2>
+
+    <div class="song" onclick="selectSong(0)">
+      <div class="song-info">
+        <img src="cover1.jpg" class="cover">
+        <span class="song-title">Pasilyo - SunKissed Lola</span>
+      </div>
+      <button class="play-btn" id="btn0">▶</button>
+    </div>
+
+    <div class="song" onclick="selectSong(1)">
+      <div class="song-info">
+        <img src="cover2.jpg" class="cover">
+        <span class="song-title">Uhaw - Dilaw</span>
+      </div>
+      <button class="play-btn" id="btn1">▶</button>
+    </div>
+
+    <div class="song" onclick="selectSong(2)">
+      <div class="song-info">
+        <img src="cover3.jpg" class="cover">
+        <span class="song-title">Raining in Manila - Lola Amour</span>
+      </div>
+      <button class="play-btn" id="btn2">▶</button>
+    </div>
+
+    <audio id="audio"></audio>
+
+    <div class="player-controls">
+      <div class="time">
+        <span id="current">0:00</span>
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="progress" onclick="seek(event)">
+        <div id="bar" style="height:100%; width:0%; background:#1db954;"></div>
+      </div>
+
+      <div style="margin-top:15px;">
+        <button class="control-btn" onclick="prevSong()">⏮</button>
+        <button class="control-btn" onclick="togglePlay()" id="mainPlay">▶</button>
+        <button class="control-btn" onclick="nextSong()">⏭</button>
+      </div>
+
+      <input type="range" min="0" max="1" step="0.01" value="1" class="volume" onchange="setVolume(this.value)">
+    </div>
+  </div>
+</div>
+
+<script>
+const playlist = [
+  {src:'song1.mp3'},
+  {src:'song2.mp3'},
+  {src:'song3.mp3'}
+];
+
+let index = 0;
+const audio = document.getElementById('audio');
+const mainPlay = document.getElementById('mainPlay');
+
+function selectSong(i){
+  index = i;
+  audio.src = playlist[index].src;
+  audio.play();
+  updateButtons();
+}
+
+function togglePlay(){
+  if(audio.paused) audio.play(); else audio.pause();
+  updateButtons();
+}
+
+function nextSong(){ index = (index+1)%playlist.length; selectSong(index); }
+function prevSong(){ index = (index-1+playlist.length)%playlist.length; selectSong(index); }
+
+function updateButtons(){
+  mainPlay.textContent = audio.paused ? '▶' : '⏸';
+  document.querySelectorAll('.play-btn').forEach((b,i)=>{
+    b.textContent = (!audio.paused && i===index)?'⏸':'▶';
+  });
+}
+
+function setVolume(v){ audio.volume = v; }
+
+function seek(e){
+  const rect = e.currentTarget.getBoundingClientRect();
+  const percent = (e.clientX - rect.left) / rect.width;
+  audio.currentTime = percent * audio.duration;
+}
+
+audio.ontimeupdate = ()=>{
+  if(!audio.duration) return;
+  const percent = (audio.currentTime/audio.duration)*100;
+  document.getElementById('bar').style.width = percent + '%';
+
+  document.getElementById('current').textContent = format(audio.currentTime);
+  document.getElementById('duration').textContent = format(audio.duration);
+};
+
+function format(t){
+  const m = Math.floor(t/60);
+  const s = Math.floor(t%60).toString().padStart(2,'0');
+  return m+':'+s;
+}
+</script>
+
+</body>
+</html>
